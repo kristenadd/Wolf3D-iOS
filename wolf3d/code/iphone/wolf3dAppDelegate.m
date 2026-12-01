@@ -74,6 +74,24 @@ void SysIPhoneVibrate() {
 	AudioServicesPlaySystemSound( kSystemSoundID_Vibrate );
 }
 
+@interface WolfSceneDelegate : UIResponder <UIWindowSceneDelegate>
+@property (strong, nonatomic) UIWindow *window;
+@end
+
+@implementation WolfSceneDelegate
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
+	if (![scene isKindOfClass:[UIWindowScene class]]) return;
+	UIWindowScene *windowScene = (UIWindowScene *)scene;
+	wolf3dAppDelegate *delegate = (wolf3dAppDelegate *)[UIApplication sharedApplication].delegate;
+	UIWindow *w = delegate.window;
+	if (w) {
+		w.windowScene = windowScene;
+		self.window = w;
+		[w makeKeyAndVisible];
+	}
+}
+@end
+
 @implementation wolf3dAppDelegate
 
 @synthesize window;
